@@ -7,13 +7,13 @@ return {
       },
       idle = {
         enabled = true,
-        label = '...', -- was 'text'
+        timeout = 300000,
       },
       timestamp = {
-        enabled = true, -- was display.show_time
+        enabled = true,
       },
-      repository = {
-        enabled = true, -- was display.show_repository
+      display = {
+        show_repository = true,
       },
     }
   end,

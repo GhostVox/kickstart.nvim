@@ -1,0 +1,17 @@
+{
+  "main guard": {
+    "prefix": "ifmain",
+    "body": ["def main() -> None:", "\t${1:pass}", "", "", "if __name__ == \"__main__\":", "\tmain()"],
+    "description": "main() + __name__ guard"
+  },
+  "typed def": {
+    "prefix": "deft",
+    "body": ["def ${1:name}(${2:arg}: ${3:int}) -> ${4:None}:", "\t\"\"\"${5:Docstring.}\"\"\"", "\t${0:pass}"],
+    "description": "Function with type hints and docstring"
+  },
+  "dataclass": {
+    "prefix": "dc",
+    "body": ["@dataclass", "class ${1:Name}:", "\t${2:field}: ${3:int}$0"],
+    "description": "Dataclass"
+  }
+}

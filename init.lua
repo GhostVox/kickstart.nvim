@@ -148,7 +148,7 @@ else
   vim.opt.cursorline = true
 
   --Cursor shape
-  vim.opt.guicursor = 'n-v-c:block,i-ci-:ver200-Cursor-blinkwait100-blinkoff100-blinkon100i/lCursor,r-cr:hor20,o:hor50'
+  vim.opt.guicursor = 'n-v-c:block,i-ci-:ver200-Cursor-blinkwait100-blinkoff100-blinkon100i/lCursor,r-cr:hor20,o:hor50,t:ver25-blinkon500-blinkoff500-TermCursor'
   --
   -- Minimal number of screen lines to keep above and below the cursor.
   vim.opt.scrolloff = 8
@@ -775,6 +775,10 @@ else
           -- have a well standardized coding style. You can add additional
           -- languages here or re-enable it for the disabled ones.
           local disable_filetypes = { c = true, cpp = true }
+          -- Skip formatting for auto-saves on InsertLeave (lua/custom/autosave.lua)
+          if vim.b[bufnr].autosaving then
+            return nil
+          end
           return {
             timeout_ms = 500,
             lsp_fallback = not disable_filetypes[vim.bo[bufnr].filetype],
@@ -810,12 +814,14 @@ else
             -- `friendly-snippets` contains a variety of premade snippets.
             --    See the README about individual language/framework/plugin snippets:
             --    https://github.com/rafamadriz/friendly-snippets
-            -- {
-            --   'rafamadriz/friendly-snippets',
-            --   config = function()
-            --     require('luasnip.loaders.from_vscode').lazy_load()
-            --   end,
-            -- },
+            {
+              'rafamadriz/friendly-snippets',
+              config = function()
+                require('luasnip.loaders.from_vscode').lazy_load()
+                -- Personal snippets: ~/.config/nvim/snippets (VS Code format, see package.json)
+                require('luasnip.loaders.from_vscode').lazy_load { paths = { vim.fn.stdpath 'config' .. '/snippets' } }
+              end,
+            },
           },
         },
         'saadparwaiz1/cmp_luasnip',
@@ -893,8 +899,8 @@ else
               -- set group index to 0 to skip loading LuaLS completions as lazydev recommends it
               group_index = 0,
             },
-            { name = 'nvim_lsp' },
             { name = 'luasnip' },
+            { name = 'nvim_lsp' },
             { name = 'path' },
             { name = 'nvim_lsp_signature_help' },
           },
@@ -952,6 +958,9 @@ else
       end,
     },
     { -- Highlight, edit, and navigate code
+      -- Uses the `main` branch (the old `master` branch is frozen and broken on Neovim 0.12).
+      -- `main` only installs parsers/queries; highlighting, folds and indent are enabled below.
+      -- Requires the `tree-sitter` CLI and a C compiler. See `:help nvim-treesitter`.
       'nvim-treesitter/nvim-treesitter',
       -- The `main` branch is a rewrite: there is no `nvim-treesitter.configs`
       -- module and no highlight/indent/fold options. The plugin only installs
@@ -1014,10 +1023,7 @@ else
         })
       end,
 
-      -- There are additional nvim-treesitter modules that you can use to interact
-      -- with nvim-treesitter. You should go explore a few and see what interests you:
-      --
-      --    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
+      -- Other treesitter plugins worth a look (use their `main` branches too):
       --    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
       --    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
     },
@@ -1066,6 +1072,8 @@ else
       },
     },
   })
+
+  require 'custom.autosave'
 
   -- The line beneath this is called `modeline`. See `:help modeline`
   -- vim: ts=2 sts=2 sw=2 et

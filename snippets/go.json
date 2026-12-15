@@ -1,0 +1,31 @@
+{
+  "if err": {
+    "prefix": "iferr",
+    "body": ["if err != nil {", "\treturn ${1:err}", "}"],
+    "description": "if err != nil"
+  },
+  "main package": {
+    "prefix": "pkgm",
+    "body": ["package main", "", "func main() {", "\t$0", "}"],
+    "description": "package main + func main"
+  },
+  "table test": {
+    "prefix": "ttest",
+    "body": [
+      "func Test${1:Name}(t *testing.T) {",
+      "\ttests := []struct {",
+      "\t\tname string",
+      "\t\t$2",
+      "\t}{",
+      "\t\t{name: \"${3:case}\"},",
+      "\t}",
+      "\tfor _, tt := range tests {",
+      "\t\tt.Run(tt.name, func(t *testing.T) {",
+      "\t\t\t$0",
+      "\t\t})",
+      "\t}",
+      "}"
+    ],
+    "description": "Table-driven test"
+  }
+}
