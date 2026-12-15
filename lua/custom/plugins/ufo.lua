@@ -21,9 +21,7 @@ return {
           table.insert(newVirtText, { chunkText, hlGroup })
           chunkWidth = vim.fn.strdisplaywidth(chunkText)
           -- str width returned from truncate() may less than 2nd argument, need padding
-          if curWidth + chunkWidth < targetWidth then
-            suffix = suffix .. (' '):rep(targetWidth - curWidth - chunkWidth)
-          end
+          if curWidth + chunkWidth < targetWidth then suffix = suffix .. (' '):rep(targetWidth - curWidth - chunkWidth) end
           break
         end
         curWidth = curWidth + chunkWidth
@@ -31,9 +29,7 @@ return {
       table.insert(newVirtText, { suffix, 'MoreMsg' })
       return newVirtText
     end,
-    provider_selector = function(bufnr, filetype, buftype)
-      return { 'lsp', 'indent' }
-    end,
+    provider_selector = function(bufnr, filetype, buftype) return { 'lsp', 'indent' } end,
   },
   config = function(_, opts)
     vim.o.foldcolumn = '1'

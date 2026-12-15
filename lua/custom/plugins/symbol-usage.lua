@@ -1,4 +1,3 @@
--- plugins/symbol-usage.lua
 return {
   'Wansmer/symbol-usage.nvim',
   event = 'BufReadPre',

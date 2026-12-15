@@ -1,5 +1,3 @@
--- in a file like lua/plugins/themes.lua
-
 return {
   {
     'GhostVox/subliminal.nvim',
@@ -21,7 +19,17 @@ return {
     lazy = false,
     priority = 1000,
   },
-  { 'rose-pine/neovim', name = 'rose-pine', lazy = false, priority = 1000 },
+  {
+    'rose-pine/neovim',
+    name = 'rose-pine',
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require('rose-pine').setup {}
+      -- Restores the saved theme. Nothing else should pick the startup theme.
+      require 'custom.colorscheme-persist'
+    end,
+  },
   { 'lunacookies/vim-colors-xcode', lazy = false, priority = 1000 },
   { 'EdenEast/nightfox.nvim', lazy = false, priority = 1000 },
   {

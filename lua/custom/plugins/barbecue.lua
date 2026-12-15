@@ -1,4 +1,3 @@
--- File: lua/plugins/barbecue.lua
 -- Plugin specification for barbecue.nvim (sticky winbar showing file path + code context)
 return {
   'utilyre/barbecue.nvim',

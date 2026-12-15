@@ -11,7 +11,7 @@ return {
         enabled = true,
       },
       signature = {
-        enabled = false, -- lsp_signature.nvim handles this (see custom/plugins/init.lua)
+        enabled = false, -- lsp_signature.nvim handles this (see lsp-signature.lua)
       },
       override = {
         ['vim.lsp.util.convert_input_to_markdown_lines'] = true,

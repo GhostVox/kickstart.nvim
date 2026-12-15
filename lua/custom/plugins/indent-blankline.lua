@@ -1,7 +1,7 @@
 return {
   'lukas-reineke/indent-blankline.nvim',
   main = 'ibl',
-  event = { 'BufReadPost', 'BufNewFile' },
+  event = { 'BufReadPre', 'BufReadPost', 'BufNewFile' },
   config = function()
     -- 1. Define the group names we want to use
     local highlight = {
@@ -19,9 +19,7 @@ return {
     local function set_rainbow_hl()
       local function fg_of(group, fallback)
         local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = group, link = false })
-        if ok and hl and hl.fg then
-          return string.format('#%06x', hl.fg)
-        end
+        if ok and hl and hl.fg then return string.format('#%06x', hl.fg) end
         return fallback
       end
 
