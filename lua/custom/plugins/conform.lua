@@ -27,7 +27,7 @@ return { -- Autoformat
     formatters_by_ft = {
       lua = { 'stylua' },
       -- Conform can also run multiple formatters sequentially
-      python = { 'ruff_format', 'black' },
+      python = { 'ruff_organize_imports', 'ruff_format' },
       -- 'stop_after_first' runs only the first available formatter from the list
       javascript = { 'prettier', stop_after_first = true },
       yaml = { 'prettier', stop_after_first = true },
