@@ -212,6 +212,23 @@ return {
     })
     require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
+    -- Pyright: use the project's own virtualenv (e.g. the one `uv sync` creates)
+    -- so imports from installed packages resolve. Falls back to an activated
+    -- $VIRTUAL_ENV, then to whatever `python` is on PATH.
+    vim.lsp.config('pyright', {
+      before_init = function(_, config)
+        local root = config.root_dir or vim.fn.getcwd()
+        local candidates = { root .. '/.venv/bin/python', root .. '/venv/bin/python' }
+        if vim.env.VIRTUAL_ENV then table.insert(candidates, vim.env.VIRTUAL_ENV .. '/bin/python') end
+        for _, python in ipairs(candidates) do
+          if vim.fn.executable(python) == 1 then
+            config.settings = vim.tbl_deep_extend('force', config.settings or {}, { python = { pythonPath = python } })
+            return
+          end
+        end
+      end,
+    })
+
     require('mason-lspconfig').setup {
       ensure_installed = {}, -- explicitly set to an empty table (Kickstart populates installs via mason-tool-installer)
       automatic_installation = false,
