@@ -1,14 +1,9 @@
+-- base16-nvim is the engine behind the `matugen` colorscheme (colors/matugen.lua).
+-- It must NOT apply a theme itself: doing so at boot painted the Matugen palette
+-- over whatever custom.colorscheme-persist had just restored. Startup theme
+-- selection (including the Matugen/habamax fallback) lives in colorscheme-persist.
 return {
   'RRethy/base16-nvim',
-  lazy = false, -- CRITICAL: Don't lazy-load this, it must load at boot
-  priority = 1000, -- CRITICAL: Load this before all other plugins try to draw UI elements
-  config = function()
-    local ok, matugen = pcall(require, 'matugen')
-    if ok then
-      matugen.setup()
-    else
-      -- Fallback theme just in case matugen hasn't generated anything yet
-      vim.cmd.colorscheme 'habamax'
-    end
-  end,
+  lazy = false,
+  priority = 1000,
 }

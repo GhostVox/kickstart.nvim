@@ -43,6 +43,9 @@ end
  signal:start(
    'sigusr1',
    vim.schedule_wrap(function()
+     -- Only repaint if Matugen is the active theme; otherwise a wallpaper
+     -- change would clobber whatever theme you picked.
+     if vim.g.colors_name ~= 'matugen' then return end
      package.loaded['matugen'] = nil
      require('matugen').setup()
    end)

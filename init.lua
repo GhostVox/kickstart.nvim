@@ -845,6 +845,34 @@ else
           },
           completion = { completeopt = 'menu,menuone,noinsert' },
 
+          -- Keep the menu narrow: Pyright puts whole overload signatures in the
+          -- item detail, which otherwise makes the menu wider than the screen.
+          formatting = {
+            fields = { 'abbr', 'kind', 'menu' },
+            format = function(_, item)
+              local function trunc(s, n)
+                if s and vim.fn.strdisplaywidth(s) > n then return vim.fn.strcharpart(s, 0, n - 1) .. '…' end
+                return s
+              end
+              item.abbr = trunc(item.abbr, 40)
+              item.menu = trunc(item.menu, 30)
+              return item
+            end,
+          },
+          window = {
+            -- Pass border explicitly: bordered() falls back to vim.o.winborder, which is
+            -- empty here, so it would otherwise draw no border. Pmenu bg tints the popups.
+            completion = cmp.config.window.bordered {
+              border = 'rounded',
+              winhighlight = 'Normal:Pmenu,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None',
+            },
+            -- bordered() drops max_width, so merge it in afterwards
+            documentation = vim.tbl_extend('force', cmp.config.window.bordered {
+              border = 'rounded',
+              winhighlight = 'Normal:Pmenu,FloatBorder:FloatBorder,Search:None',
+            }, { max_width = 80, max_height = 20 }),
+          },
+
           -- For an understanding of why these mappings were
           -- chosen, you will need to read `:help ins-completion`
           --
@@ -902,7 +930,7 @@ else
             { name = 'luasnip' },
             { name = 'nvim_lsp' },
             { name = 'path' },
-            { name = 'nvim_lsp_signature_help' },
+            -- { name = 'nvim_lsp_signature_help' }, -- duplicate of lsp_signature.nvim
           },
         }
       end,
